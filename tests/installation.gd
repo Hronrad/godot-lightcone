@@ -1,7 +1,7 @@
 # Copyright (c) 2027 Hronrad
 # SPDX-License-Identifier: MPL-2.0
 
-# Standalone integration test. Run in a new project containing only the addon and this script.
+# Run in a blank project with only this script and the addon.
 extends SceneTree
 const Lens = preload("res://addons/facet_lightcone/relativistic_lens.gd")
 
@@ -30,7 +30,7 @@ func probe() -> void:
 	mat.albedo_color = Color.RED
 	target.material_override = mat
 	root.add_child(target)
-	# This sphere is behind the camera, 135 degrees from forward.
+	# Rear target at 135°.
 	target.position = Vector3(6,0,6)
 	var lens := Lens.new()
 	lens.enabled = false

@@ -45,7 +45,6 @@ void fragment() {
 	float lit=max(0.,dot(n,sun));
 	float foam=hash21(floor((pos.xz+pos.y)*99.));
 	if(family>3.5) {
-		// Fine, grazing-angle highlights between the piers.
 		vec2 wave=pos.xz*vec2(.57,2.2);
 		float w=grain(wave)*.62+grain(wave*2.75)*.28+grain(wave*7.9)*.1;
 		float glint=pow(horiz,47.);
@@ -60,7 +59,7 @@ void fragment() {
 		float spec=max(dot(reflect(d,n),sun),0.);
 		c+=vec3(1.,.69,.295)*.48*pow(spec,37.);
 		if(family>2.5) {
-			// Wet tiles. The lamp reflections and soft cross shadows follow each bay.
+			// Wet tile reflections and shadows.
 			vec2 p=pos.xz;
 			float wh=grain(p*vec2(1.,7.));
 			float s=mod(p.y+4.-(p.x+3.55)/.471+5.,10.)-5.;
@@ -74,7 +73,7 @@ void fragment() {
 			c+=vec3(.666,.297,.105)*pow(horiz,23.)*(.42+.58*wh);
 			c*=1.-.48*shadow-.42*ao;
 			c*=1.-.32*exp(-3.*abs(side-4.17));
-			// Broad, rough reflections of the piers in wet stone.
+			// Pier reflections.
 			float w=clamp(3.55/max(.1,side),1.,3.2);
 			float column=abs(mod(eye.z+(p.y-eye.z)*w+9.,10.)-5.);
 			c*=1.-.182*(1.-smoothstep(.2,1.78,column+.49*wh))*smoothstep(.3,1.4,side)*(1.-smoothstep(3.3,3.8,side));
@@ -105,7 +104,7 @@ void fragment() {
 			c+=vec3(1.0,.53,.21)*pow(clamp(1.-abs(dot(n,d)),0.,1.),5.)*.29;
 		}
 	}
-	// Local veiling flare of the old suspended lamps, clipped by the nearest object.
+	// Clip lamp flare at the nearest surface.
 	if (abs(pos.y-3.)<.7 && side>1.95 && side<4.35) {
 		vec3 delta=vec3(side-2.91,pos.y-3.,mod(pos.z+9.,10.)-5.);
 		c+=vec3(.23,.172,.092)*exp(-4.*length(delta));

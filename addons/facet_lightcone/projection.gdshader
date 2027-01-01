@@ -4,7 +4,7 @@
 shader_type canvas_item;
 render_mode unshaded, blend_disabled;
 
-// The source viewports contain the display-referred output of Camera3D.
+// Camera captures use display RGB.
 uniform sampler2D plate : filter_linear, repeat_disable;
 uniform sampler2D face_f : filter_linear, repeat_disable;
 uniform sampler2D face_r : filter_linear, repeat_disable;
@@ -28,7 +28,7 @@ uniform float detail;
 uniform bool linear_output;
 uniform float split;
 
-// Bases match optics.gd. Each face overscans the 90 degree region by a few texels.
+// Match optics.gd face bases and overscan seams.
 vec3 sky(vec3 d) {
 	vec3 a = abs(d);
 	vec2 sc = vec2(face_scale, -face_scale);
@@ -49,14 +49,14 @@ vec3 flat_view(vec3 d) {
 	return textureLod(plate, 0.5 + plate_scale*q.xy/max(-q.z, 0.0000001), 0.0).rgb;
 }
 
-// Interpolate explicitly, since float filtering is not universal on mobile GPUs.
+// Some mobile GPUs lack float filtering.
 vec4 row_at(int i, int row, float t) {
 	return mix(texelFetch(response,ivec2(i,row),0),texelFetch(response,ivec2(i+1,row),0),t);
 }
 vec3 shift(vec3 source, float ratio) {
 	if (abs(ratio-1.0)<0.000002 || hue_amount+gain_amount<=0.0) { return source; }
 	float f = clamp(log2(ratio), -6.0, 9.0);
-	// Invert log2(D) = u + 8u^3. Table contains three signed spectral columns.
+	// Invert log2(D) = u + 8u³ for the spectral lookup.
 	float u = 0.40824829*sinh(asinh(7.34846923*abs(f))/3.0);
 	float x = clamp(384.0*(1.0+sign(f)*u), 0.0, 768.0);
 	int i = min(int(x),767);
@@ -96,7 +96,7 @@ void fragment(){
 	vec3 dir = aberration ? normalize((ray-axis*(1.0-k))*ig + axis*((1.0-beta)-k)) : ray;
 	vec3 rgb;
 	if (panorama) {
-		// Prefilter the compressed forward region where adjacent pixels see different faces.
+		// Prefilter where adjacent rays cross faces.
 		vec3 dx = dFdx(dir), dy = dFdy(dir);
 		float footprint = max(dot(dx,dx),dot(dy,dy));
 		if (footprint > 0.000060) {

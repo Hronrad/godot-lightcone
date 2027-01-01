@@ -1,25 +1,16 @@
-# 第四面海 · Lightcone
-Godot 4.6.3 / 0.1.1 / 相对论观察者镜头与独立样片「落日栈桥」
+# Lightcone
 
-[插件接入及 API](addons/facet_lightcone/README.md)　·　[同类项目与算法](docs/research.md)　·　[实测记录](docs/verification.md)
+为 Godot 4 的 `Camera3D` 添加光行差、多普勒频移和相对论聚光效果。
 
-## 试玩
+| 静止 | 0.995 倍光速 |
+|:---:|:---:|
+| ![落日栈桥](docs/media/Still.png) | ![同一位置的近光速视野](docs/media/Horizon.png) |
 
-Godot 导入本目录下的 project.godot，按 F5。开场约一秒静止，随后自动推至 0.8c。定点档只改变观察者的光学速度，可以从同一个位置做对照。
+[插件](https://github.com/Hronrad/godot-lightcone/releases/download/v0.1.2/Lightcone-Godot-0.1.2.zip) · [示例工程](https://github.com/Hronrad/godot-lightcone/releases/latest/download/Lightcone-Project.zip) · [视频](https://github.com/Hronrad/godot-lightcone/releases/latest/download/Lightcone.mp4) · [接入说明](docs/camera.md#加入现有项目) · [English](README.md)
 
-- 按 **Tab** 左右分屏。在同一个位置依次按 **1、3、5、6**，观察前方行星缩小、两侧灯柱进入视野，原先位于后方的月亮和栈桥包围视野。定点时按 **B** 反向，比较红蓝移。按 **Q** 将运动轴对准当前视线。
-- **1–6**、滚轮或点击下方六个档位。分别对应静止、0.35、0.8、0.95、0.995、0.9999 倍光速。点击空白处锁定鼠标，转头时世界运动方向保持不变。**Esc** 释放鼠标。
-- **WASD** 切换为自由飞行，**Shift** 加速，**空格 / Ctrl** 上下移动，松手减速。飞行的速度按实际位移方向计算，示例中 c = 3。数字键可随时切回定点。场景用作取景测试，飞行没有建筑碰撞。
-- **N** 开关镜头，按住 **T** 暂时看原画。**C** 只保留光行差或恢复光谱和增益，**F** 切换固定与适应曝光，**H** 隐藏界面，**R** 回到起点。右上角 D 是屏幕中心的频率比。
-- 这些输入仅属于示例。只安装 addons/facet_lightcone 时不改变游戏按键或 HUD。
+1. 将插件解压到 `project.godot` 所在目录，在「项目设置 → 插件」启用 **Fourth Facet · Lightcone**。
+2. 选中透视相机，点击「项目 → 工具 → Attach Relativistic Lens」。
 
-## 目录
+示例工程中按 **F5** 运行，**Tab** 分屏对照，**1–6** 切换速度。
 
-- `addons/facet_lightcone` 是可独立安装的插件，运行时依赖都在这里。
-- `demo` 是示例，程序生成了拱廊、行星天空和海面。解析光照和反射用于演示，未使用外部模型和音乐。
-- `tests` 可重新运行几何、GPU、独立装包与帧间隔检查。`tools/preview.gd` 可用 Godot Movie Maker 录制固定时间步对照视频。
-- `tools/bake.mjs` 仅供维护者重建光谱表，使用原作 threshold/src/lightcone/radiometry.js 作为输入。附带的表已烘焙，运行示例或插件无需原作、Node.js 或网络。
-
-## 许可证
-
-版权所有 © 2027 Hronrad。插件和配套示例工程采用 [Mozilla 公共许可证 2.0](LICENSE)。在游戏中分发本插件时，请按 MPL 向接收者提供受许可覆盖的源码文件及对它们的改动，并告知获取方式。游戏中的独立文件可以保留自己的许可证。
+Godot 4.6.3 · [MPL-2.0](LICENSE)

@@ -1,8 +1,7 @@
 # Copyright (c) 2027 Hronrad
 # SPDX-License-Identifier: MPL-2.0
 
-## Source and eye rays point outwards. Godot camera coordinates use forward = -Z.
-## The direction argument is a unit vector in the same frame as the rays.
+## Use outward unit rays and a unit axis in the same frame. Forward is -Z.
 extends RefCounted
 
 const LIMIT := 0.9999
@@ -10,7 +9,7 @@ const NORMALS := [Vector3.FORWARD, Vector3.RIGHT, Vector3.BACK, Vector3.LEFT, Ve
 const UPS := [Vector3.UP, Vector3.UP, Vector3.UP, Vector3.UP, Vector3.BACK, Vector3.FORWARD]
 
 static func boost(ray: Vector3, axis: Vector3, beta: float) -> Vector3:
-	# Use |s-a|² / 2 in place of 1-dot(s,a) near the forward pole.
+	# |s-a|²/2 avoids cancellation near the forward axis.
 	var a := axis if beta >= 0.0 else -axis
 	var b := minf(absf(beta), LIMIT)
 	var k := 0.5 * ray.distance_squared_to(a)
@@ -27,7 +26,7 @@ static func half_tangent(camera: Camera3D, aspect: float) -> Vector2:
 		return Vector2(t, t/aspect)
 	return Vector2(t*aspect, t)
 
-# The transformed corner cap is still a spherical cap. Store (unit pole, cutoff).
+# Boosted spherical cap (unit pole, cutoff).
 static func cap(t: Vector2, a: Vector3, b: float) -> Vector4:
 	var ig := sqrt((1.0-b)*(1.0+b))
 	var cut := 1.0/sqrt(1.0+t.length_squared())
@@ -35,7 +34,7 @@ static func cap(t: Vector2, a: Vector3, b: float) -> Vector4:
 	var length := pole.length()
 	return Vector4(pole.x,pole.y,pole.z,cut+b*a.z)/length
 
-# Conservative culling. Each face is contained in a cap of radius acos(1/sqrt(3)).
+# Each face fits a cap of radius acos(1/√3).
 static func face_required(face: int, sky: Vector4) -> bool:
 	if sky.w <= -0.57735:
 		return true
@@ -43,9 +42,7 @@ static func face_required(face: int, sky: Vector4) -> bool:
 	var bound := sky.w*0.577350269 - 0.816496581*sqrt(maxf(0.0,1.0-sky.w*sky.w))
 	return pole.dot(NORMALS[face]) >= bound - 0.012
 
-# Tight symmetric perspective fit. Along any edge the projected coordinate is
-# (A t + B + C sqrt(L+t²)) / (E t + F + G sqrt(L+t²)).
-# Its absolute maximum occurs at a corner or at a root of a quadratic.
+# Projected edge extrema lie at endpoints or quadratic roots.
 static func _edge(u: Vector3, v: Vector3, c: Vector3, i: int, l: float, r: float) -> float:
 	var h := u[i]*v.z-v[i]*u.z
 	var j := (u[i]*c.z-c[i]*u.z)*l

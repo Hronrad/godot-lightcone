@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: MPL-2.0
 
 extends Control
-# Drawn by the demo only. The addon has no HUD, hotkeys or input handlers.
 const PAPER := Color("fff7df")
 const ICE := Color("8bfcf1")
 const ACCENT := Color("ffbb72")

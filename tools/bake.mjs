@@ -1,7 +1,6 @@
 // Copyright (c) 2027 Hronrad
 // SPDX-License-Identifier: MPL-2.0
 
-// Optional authoring tool, not required by the standalone addon.
 // node tools/bake.mjs /path/to/threshold/src/lightcone/radiometry.js
 import {pathToFileURL} from 'node:url'
 import {writeFileSync} from 'node:fs'

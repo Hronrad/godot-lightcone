@@ -5,9 +5,7 @@
 @icon("lens.svg")
 class_name RelativisticLens
 extends Node
-## Special-relativistic observer optics for a perspective Camera3D.
-## Attach as a child. Only the current camera draws an overlay. World-space units.
-## Native 3D remains untouched, including collision, motion and game clocks.
+## Attach to a perspective Camera3D. Only the active camera renders the effect.
 
 const Optics = preload("optics.gd")
 const Resolve = preload("projection.gdshader")
@@ -17,20 +15,20 @@ enum Motion { TRACK, VELOCITY, MANUAL }
 enum Exposure { ADAPTED, FIXED }
 
 @export var enabled := true
-## TRACK follows world displacement. VELOCITY accepts a game velocity. MANUAL sets v/c directly.
+## Track displacement, supply velocity, or set v/c manually.
 @export var motion := Motion.TRACK
-## An optional player/vehicle, to exclude camera bob or third-person orbit from speed.
+## Track a player or vehicle to ignore camera bob.
 @export var motion_source: Node3D
 ## World units per second.
 @export_range(0.001, 1000.0, 0.01, "or_greater") var light_speed := 12.0
-## Map proper velocity u to v/c = u/sqrt(c^2+u^2). Disable for ordinary coordinate velocity v.
+## Use proper velocity u with β = u/√(c²+u²). Disable for β = v/c.
 @export var proper_velocity := true
 @export var world_velocity := Vector3.ZERO
 @export_range(0.0, 0.9999, 0.0001) var manual_beta := 0.8
 @export var world_direction := Vector3.FORWARD
-## Filter time in seconds. Zero means instantaneous. Manual mode ignores smoothing.
+## Filter time in seconds. Ignored at zero or in Manual mode.
 @export_range(0, 1, 0.01) var smoothing := 0.07
-## Displacements larger than this many world units in one frame reset tracking. Zero disables.
+## Reset after a larger single-frame displacement. Zero disables.
 @export_range(0, 500, 0.1, "or_greater") var teleport_distance := 30.0
 
 @export_group("Optics")
@@ -38,21 +36,20 @@ enum Exposure { ADAPTED, FIXED }
 @export_range(0.0, 1.0) var doppler_strength := 1.0
 @export_range(0.0, 1.0) var beaming_strength := 1.0
 @export var exposure := Exposure.ADAPTED
-## Fraction of native view retained on the left. Uses no extra capture.
+## Fraction of the original view shown on the left.
 @export_range(0.0, 1.0) var split := 0.0
-## Additional filter on the parent camera's cull mask.
+## Intersects the camera cull mask.
 @export_flags_3d_render var capture_mask := 0xfffff
 
 @export_group("Sampling")
 @export_range(0.25, 1.5, 0.05) var resolution_scale := 1.0
 @export_range(128, 2048, 32) var face_resolution := 608
 @export var rear_detail := true
-## Reference mode for checking the automatic projection switch.
+## Bypass automatic projection selection.
 @export var force_panorama := false
-## Prefer a negative layer so standard HUD elements remain above the effect.
+## Negative layers keep the default HUD above the effect.
 @export_range(-128, 128) var output_layer := -1
 
-## Filtered beta, heading and active capture count for instrumentation.
 var beta := 0.0
 var heading := Vector3.FORWARD
 var projection_mode := "native"
@@ -85,7 +82,7 @@ func _ready() -> void:
 	_material = ShaderMaterial.new()
 	_material.shader = Resolve
 	_set_param(&"response", Spectrum)
-	# Source viewports inherit the current World3D. No scene duplication.
+	# Share the camera's World3D.
 	for i in 7:
 		var v := SubViewport.new()
 		v.name = "LightconePass%d" % i
@@ -117,7 +114,7 @@ func _ready() -> void:
 func _set_param(id: StringName, value: Variant) -> void:
 	_material.set_shader_parameter(id,value)
 
-## Call when changing levels, wrapping space, or teleporting.
+## Reset after teleporting or wrapping.
 func reset_motion() -> void:
 	_was_tracking = false
 	_filtered = Vector3.ZERO
@@ -223,15 +220,14 @@ func _process(delta: float) -> void:
 	_set_param(&"split",split)
 	_set_param(&"linear_output",get_viewport().use_hdr_2d)
 
-## Get the stationary-world ray for a cursor or crosshair, including split-screen comparison.
+## World ray through a viewport pixel, respecting split view.
 func project_observed_ray(pixel: Vector2) -> Vector3:
 	var s := _camera.project_ray_normal(pixel)
 	if not aberration or not _layer.visible or pixel.x<_size.x*split:
 		return s
 	return Optics.boost(s,heading,beta)
 
-## Return screen coordinates of a stationary world point in the boosted view.
-## INFINITE components mean behind the observer. Split-screen clipping is caller-controlled.
+## Boosted viewport pixel, ignoring split. Returns Vector2.INF behind the camera.
 func observed_pixel(point: Vector3) -> Vector2:
 	var d := (point-_pose.origin).normalized()
 	if aberration and _layer.visible:

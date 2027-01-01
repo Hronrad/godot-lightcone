@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 shader_type sky;
-// Unlit diorama. Colours authored as display values to stay close across backends.
+// Display RGB keeps renderers consistent.
 float hash21(vec2 p) {
 	vec3 v=fract(p.xyx*vec3(.1031,.11369,.13787));
 	v+=dot(v,v.yzx+19.19);
@@ -49,7 +49,7 @@ void sky(){
 	ring*=1.-disk*step(h-edge,t);
 	c=mix(c,vec3(1.07,.887,.704),ring);
 	c=mix(haze,c,smoothstep(.005,.25,y));
-	// On return, the inner moon rises above the opposite terminus.
+	// Moon behind the starting point.
 	vec3 moon=normalize(vec3(-.22,.334,1.));
 	float m=length(d-moon);
 	float ground=vapour(d.xy*42.);
@@ -59,7 +59,7 @@ void sky(){
 	float far_m=length(d-normalize(vec3(.34,.212,1.)));
 	c=mix(c,vec3(1.,.87,.734),.87*(1.-smoothstep(.039,.041,far_m)));
 
-	// Cloud lanes at the horizon and above the ring plane.
+	// Cloud bands.
 	vec2 uv=d.xz/(y+.06);
 	float f=.75*vapour(uv*1.15+7.)+.205*vapour(uv*5.15+7.)+.045*grain(uv*34.);
 	float mask=smoothstep(.55,.72,f+.09*(1.-smoothstep(.0,.37,y)));

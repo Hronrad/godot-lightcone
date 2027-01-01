@@ -114,7 +114,7 @@ func _process(delta: float) -> void:
 			travel.y = maxf(travel.y,0.0)
 		if travel.length()>0.01:
 			axis = travel.normalized()
-		# Travel measured in distance per unit proper time, c = 3.0 here.
+		# Proper velocity, c = 3.
 		rapidity = asinh(travel.length()/3.0)
 	lens.manual_beta = tanh(rapidity)
 	lens.world_direction = axis

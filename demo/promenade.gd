@@ -2,8 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 
 extends Node3D
-## The station has no dependency on the lens. Every camera sees ordinary geometry.
-## Bake the details into one mesh and shade the fixed architecture analytically.
+## One static mesh with analytic shading.
 
 const TEAL = Color("235366")
 const INK = Color("153244")
@@ -94,7 +93,6 @@ func _column(x: float,z: float,west: float,major: bool) -> void:
 	_tube(Vector3(x-.64*west,top+.03,z),Vector3(x-.64*west,top-.23,z),.051,GOLD,1.,8)
 	_tube(Vector3(x-.64*west,top-.28,z),Vector3(x-.64*west,top-.21,z),.172,INK,0.,10,.72)
 	_orb(Vector3(x-.64*west,top-.426,z),.186,LIGHT)
-	# Fluted copper brackets and handpainted relief of a red sun.
 	if fmod(absf(z-6.),20.)==10.:
 		for face in [-1.,1.]:
 			var center := Vector3(x,1.74,z+.267*face)
@@ -107,7 +105,7 @@ func _column(x: float,z: float,west: float,major: bool) -> void:
 		_box(Vector3(x,top+.237,z),Vector3(.35,.056,.34),GOLD,1.)
 		_box(Vector3(x,top+.38,z),Vector3(.21,.24,.21),INK)
 
-# The clock behind the spawn gives a recognisable rear reference for aberration.
+# Rear landmark for aberration.
 func _dial(z: float) -> void:
 	var p := Vector3(0,5.07,z)
 	_tube(p-Vector3.BACK*.14,p+Vector3.BACK*.14,1.08,INK,0.,48)
@@ -190,7 +188,7 @@ func _islands() -> void:
 	rng.seed=47611
 	_quad(Vector3(-560,-3.48,-560),Vector3(560,-3.48,-560),Vector3(560,-3.48,560),Vector3(-560,-3.48,560),Color.WHITE,4.,Vector3.UP)
 	for s in [-1.,1.]:
-		# Mountain silhouettes cast around the bay, stitched radial wedges.
+		# Stitch radial wedges around the bay.
 		for j in 3:
 			var radius := 217.+j*36.
 			var last := Vector3.ZERO
@@ -218,7 +216,6 @@ func _islands() -> void:
 		for j in 4:
 			var p := Vector3(s*rng.randf_range(25,56),-4,j*40-134+rng.randf_range(-9.,9.))
 			_tower(p,rng.randf_range(6.,20.),rng.randf_range(1.2,2.9),rng.randf())
-	# The far platform repeats the arc of the rings.
 	for k in [-1.,1.]:
 		var z: float = 118. if k>0 else -183.
 		_arch(z,-3.,27.,5.4,2.8,IVORY)

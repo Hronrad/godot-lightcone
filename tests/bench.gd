@@ -1,3 +1,6 @@
+# Copyright (c) 2027 Hronrad
+# SPDX-License-Identifier: MPL-2.0
+
 extends SceneTree
 func _initialize() -> void:
 	call_deferred("bench")

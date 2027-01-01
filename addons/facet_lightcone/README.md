@@ -1,6 +1,10 @@
-# Fourth Facet · Lightcone 0.1.0
+# Fourth Facet · Lightcone 0.1.1
 
 A special-relativistic observer lens for perspective `Camera3D` nodes. Tested with Godot 4.6.3. [Source and demo](https://github.com/Hronrad/godot-lightcone) · [中文说明](#加入现有项目)
+
+## License
+
+Copyright © 2027 Hronrad. This addon is distributed under the [Mozilla Public License 2.0](LICENSE). [Source for version 0.1.1](https://github.com/Hronrad/godot-lightcone/tree/v0.1.1/addons/facet_lightcone).
 
 ## Quick start
 

@@ -1,3 +1,6 @@
+// Copyright (c) 2027 Hronrad
+// SPDX-License-Identifier: MPL-2.0
+
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled;
 varying vec3 pos;

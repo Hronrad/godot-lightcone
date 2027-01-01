@@ -1,3 +1,6 @@
+# Copyright (c) 2027 Hronrad
+# SPDX-License-Identifier: MPL-2.0
+
 extends Node3D
 
 const STOPS := [0.0,0.35,0.8,0.95,0.995,0.9999]

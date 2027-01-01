@@ -1,3 +1,6 @@
+// Copyright (c) 2027 Hronrad
+// SPDX-License-Identifier: MPL-2.0
+
 shader_type canvas_item;
 render_mode unshaded, blend_disabled;
 

@@ -1,3 +1,6 @@
+// Copyright (c) 2027 Hronrad
+// SPDX-License-Identifier: MPL-2.0
+
 shader_type sky;
 // Unlit diorama. Colours authored as display values to stay close across backends.
 float hash21(vec2 p) {

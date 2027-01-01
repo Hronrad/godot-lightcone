@@ -1,3 +1,6 @@
+# Copyright (c) 2027 Hronrad
+# SPDX-License-Identifier: MPL-2.0
+
 # Standalone integration test. Run in a new project containing only the addon and this script.
 extends SceneTree
 const Lens = preload("res://addons/facet_lightcone/relativistic_lens.gd")

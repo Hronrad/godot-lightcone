@@ -1,3 +1,6 @@
+# Copyright (c) 2027 Hronrad
+# SPDX-License-Identifier: MPL-2.0
+
 ## Source and eye rays point outwards. Godot camera coordinates use forward = -Z.
 ## The direction argument is a unit vector in the same frame as the rays.
 extends RefCounted

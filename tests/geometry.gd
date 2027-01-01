@@ -1,3 +1,6 @@
+# Copyright (c) 2027 Hronrad
+# SPDX-License-Identifier: MPL-2.0
+
 # Run headless. Sweep the principal boost, arbitrary roll-relative velocities,
 # keep-aspect results, ultra-wide and portrait formats. No GPU or scene assets.
 extends SceneTree

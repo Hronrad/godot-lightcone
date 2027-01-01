@@ -1,3 +1,6 @@
+# Copyright (c) 2027 Hronrad
+# SPDX-License-Identifier: MPL-2.0
+
 extends Node3D
 ## The station has no dependency on the lens. Every camera sees ordinary geometry.
 ## Bake the details into one mesh and shade the fixed architecture analytically.

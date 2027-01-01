@@ -1,3 +1,6 @@
+# Copyright (c) 2027 Hronrad
+# SPDX-License-Identifier: MPL-2.0
+
 extends Control
 # Drawn by the demo only. The addon has no HUD, hotkeys or input handlers.
 const PAPER := Color("fff7df")

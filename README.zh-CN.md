@@ -1,5 +1,5 @@
 # 第四面海 · Lightcone
-Godot 4.6.3 / 0.1.0 / 相对论观察者镜头与独立样片「落日栈桥」
+Godot 4.6.3 / 0.1.1 / 相对论观察者镜头与独立样片「落日栈桥」
 
 [插件接入及 API](addons/facet_lightcone/README.md)　·　[同类项目与算法](docs/research.md)　·　[实测记录](docs/verification.md)
 
@@ -19,3 +19,7 @@ Godot 导入本目录下的 project.godot，按 F5。开场约一秒静止，随
 - `demo` 是示例，程序生成了拱廊、行星天空和海面。解析光照和反射用于演示，未使用外部模型和音乐。
 - `tests` 可重新运行几何、GPU、独立装包与帧间隔检查。`tools/preview.gd` 可用 Godot Movie Maker 录制固定时间步对照视频。
 - `tools/bake.mjs` 仅供维护者重建光谱表，使用原作 threshold/src/lightcone/radiometry.js 作为输入。附带的表已烘焙，运行示例或插件无需原作、Node.js 或网络。
+
+## 许可证
+
+版权所有 © 2027 Hronrad。插件和配套示例工程采用 [Mozilla 公共许可证 2.0](LICENSE)。在游戏中分发本插件时，请按 MPL 向接收者提供受许可覆盖的源码文件及对它们的改动，并告知获取方式。游戏中的独立文件可以保留自己的许可证。

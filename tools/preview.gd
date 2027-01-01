@@ -1,3 +1,6 @@
+# Copyright (c) 2027 Hronrad
+# SPDX-License-Identifier: MPL-2.0
+
 # Fixed-time capture for the optional silent comparison clip.
 extends SceneTree
 

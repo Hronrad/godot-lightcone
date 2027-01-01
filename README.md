@@ -10,7 +10,7 @@ Lightcone brings the observer optics from *The Fourth Facet* (《第四面海》
 
 ## Install in an existing project
 
-1. Download **Lightcone-Godot-0.1.0.zip** from [Releases](https://github.com/Hronrad/godot-lightcone/releases). Extract it next to `project.godot`. You should have `res://addons/facet_lightcone/plugin.cfg`.
+1. Download **Lightcone-Godot-0.1.1.zip** from [Releases](https://github.com/Hronrad/godot-lightcone/releases). Extract it next to `project.godot`. You should have `res://addons/facet_lightcone/plugin.cfg`.
 2. Enable **Fourth Facet · Lightcone** in **Project → Project Settings → Plugins**. Select the current perspective camera, then choose **Project → Tools → Attach Relativistic Lens**.
 3. Run the scene. By default the lens tracks camera motion. For an immediate comparison, set **Motion** to **Manual**, **Manual Beta** to `0.8`, **World Direction** to the camera's forward direction in world space and **Split** to `0.5`.
 
@@ -52,3 +52,7 @@ godot --resolution 800x450 --script res://tests/installation.gd
 The installation test needs a graphics device. The optional `tools/bake.mjs` expects a separate authoring module from the original game. The addon and demo run directly from the checked-in files without that module, Node.js or network access.
 
 OpenAI Codex assisted with the Godot port, shaders, editor integration, procedural demo, icon, tests and documentation. The screenshots are in-engine captures.
+
+## License
+
+Copyright © 2027 Hronrad. The Lightcone addon and accompanying example project are licensed under the [Mozilla Public License 2.0](LICENSE). The standalone addon includes its own copy. If you distribute the addon in a game, make the covered source files, including your changes, available to recipients under the MPL and tell them where to get them. Independent game files can keep their own licenses.
